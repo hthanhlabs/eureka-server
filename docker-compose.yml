@@ -1,13 +1,18 @@
 services:
   eureka-server:
     image: huuthanhmay14th/eureka-server:latest
-    container_name: microservice-eureka-server
-    ports:
-      - "8761:8761"
+    container_name: eureka-server
+    expose:
+      - "8761"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8761/actuator/health | grep -q UP || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
     networks:
       - microservices-network
     restart: unless-stopped
-
+    
 networks:
   microservices-network:
     external: true
